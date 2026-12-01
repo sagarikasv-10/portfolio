@@ -3,6 +3,7 @@
 import { Volume2, VolumeX } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { HERO_ART, HERO_MEDIA, heroNightMedia } from "@/content/site";
+import { AMBIENT_VOLUME, createAmbient, type Ambient } from "@/lib/ambientAudio";
 
 /** Small deterministic generator so server and client markup always match. */
 function lcg(seed: number) {
@@ -22,33 +23,17 @@ const POLLEN = Array.from({ length: 16 }, (_, i) => ({
   delay: -r() * 30 - i * 0.4,
 }));
 
-/** Ambient flute plays quietly: 25% volume. */
-const AMBIENT_VOLUME = 0.25;
-
-/** Ramp an audio element's volume smoothly (no clicks when starting or stopping). */
-function fade(audio: HTMLAudioElement, to: number, ms: number, done?: () => void) {
-  const from = audio.volume;
-  const t0 = performance.now();
-  const step = (t: number) => {
-    const k = Math.min(1, (t - t0) / ms);
-    audio.volume = Math.max(0, Math.min(1, from + (to - from) * (k * k * (3 - 2 * k))));
-    if (k < 1) requestAnimationFrame(step);
-    else done?.();
-  };
-  requestAnimationFrame(step);
-}
-
 /**
  * Hero media frame.
  *  - The static painting is ALWAYS rendered underneath (and is the video's poster), so the hero is never blank.
  *  - /daylight-hero.mp4 sits on top, hidden until it is actually playing, then fades in. If the file is missing,
  *    blocked, or the visitor prefers reduced motion / data saving, nothing changes.
- *  - Ambient audio is off by default and only starts from the toggle (user gesture), with fades.
+ *  - Ambient audio (lib/ambientAudio.ts) is off by default and only starts from the toggle (user gesture), with fades.
  */
 export function HeroArt({ className = "" }: { className?: string }) {
   const rootRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const audioRef = useRef<Ambient | null>(null);
   const [useVideo, setUseVideo] = useState(true);
   const [ready, setReady] = useState(false);
   const [soundOn, setSoundOn] = useState(false);
@@ -82,29 +67,23 @@ export function HeroArt({ className = "" }: { className?: string }) {
     };
   }, [useVideo]);
 
-  useEffect(() => () => { audioRef.current?.pause(); }, []);
+  useEffect(() => () => { audioRef.current?.dispose(); audioRef.current = null; }, []);
 
   const toggleSound = useCallback(async () => {
     setNote("");
     if (soundOn) {
       setSoundOn(false);
       const a = audioRef.current;
-      if (a) fade(a, 0, 1000, () => a.pause());
+      if (a) a.setLevel(0, 1000, () => a.pause());
       return;
     }
     try {
-      if (!audioRef.current) {
-        const a = new Audio(HERO_MEDIA.audio);
-        a.loop = true;
-        a.preload = "auto";
-        audioRef.current = a;
-      }
-      const a = audioRef.current;
-      a.volume = 0;
+      const a = (audioRef.current ??= createAmbient(HERO_MEDIA.audio));
       await a.play();
       setSoundOn(true);
-      fade(a, AMBIENT_VOLUME, 1600);
+      a.setLevel(AMBIENT_VOLUME, 1600);
     } catch {
+      audioRef.current?.dispose();
       audioRef.current = null;
       setSoundOn(false);
       setNote("Ambient sound isn't available yet.");

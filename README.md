@@ -29,7 +29,7 @@ and a quiet strip underneath holds the tagline, the three metrics and the "Explo
   It is skipped for reduced-motion and data-saver visitors and pauses while the hero is off-screen.
   Suggested export: H.264, 1920×1080 or 1280×720, 24–30 fps, no audio track, ~3–6 MB, first and last frame matching for a seamless loop, `-movflags +faststart`.
 - **Ambient sound:** the loopable flute lives at `public/ambient-flute.mp3`. It is off by default and only starts from the round toggle
-  (bottom-right of the frame) with 1.6 s / 1 s fades, 25% volume. If the file is missing the toggle shows a short "isn't available yet" note.
+  (bottom-right of the frame) with 1.6 s / 1 s fades, 85% gain on a loudness-normalised file, through a safety compressor. If the file is missing the toggle shows a short "isn't available yet" note.
   Paths live in `HERO_MEDIA` in `src/content/site.ts`.
 - **Edges:** the frame is full-bleed and fully sharp (no feather or vignette). The only wash is a small, soft parchment gradient behind the desktop text block in the top-left corner (`page.tsx`).
 - **Light touches over the picture:** 16 golden pollen specks drift through the meadow (10 on phones) and a soft glow beside the laptop breathes.
