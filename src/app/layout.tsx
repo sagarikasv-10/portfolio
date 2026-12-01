@@ -2,15 +2,15 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 const SITE_URL = "https://sagarikasv.vercel.app";
-const TITLE = "Sagarika SV | Product Designer";
-const DESCRIPTION = "Product Designer with 4+ years of experience designing high-impact consumer mobile apps, design systems, and 0-to-1 products.";
-const OG_IMAGE = "/og-image.jpg"; // 1200x630 crop of the daylight hero illustration (public/art/hero.webp)
+const TITLE = "Sagarika SV \u2014 Product Designer";
+const DESCRIPTION = "Product designer in Bengaluru working across product, growth, and design systems, with a Master's in Design and full-stack background.";
+const OG_IMAGE = `${SITE_URL}/og-image.jpg`; // 1200x630 crop of the daylight hero illustration (public/art/hero.webp)
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: TITLE,
   description: DESCRIPTION,
-  alternates: { canonical: "/" },
+  alternates: { canonical: SITE_URL },
   openGraph: {
     title: TITLE,
     description: DESCRIPTION,
