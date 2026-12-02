@@ -11,6 +11,7 @@ import { AboutSection } from "@/components/about/AboutSection";
 import { Signature } from "@/components/about/Signature";
 import { ExperienceSection } from "@/components/experience/ExperienceSection";
 import { Testimonials } from "@/components/testimonials/Testimonials";
+import { BeyondSection } from "@/components/work/BeyondSection";
 import { WorkSection } from "@/components/work/WorkSection";
 
 export default function HomePage() {
@@ -35,6 +36,7 @@ export default function HomePage() {
         </section>
         <FirstFold />
         <WorkSection />
+        <BeyondSection />
         <ExperienceSection />
         <Testimonials />
         <AboutSection />

@@ -91,13 +91,15 @@ export const HERO_MEDIA = {
  * `href` is the case-study page; null shows a gentle "coming soon" note on click.
  */
 export type WorkItem = {
-  id: "rhythms" | "access" | "system";
+  id: "rhythms" | "access" | "system" | "game";
   tag: string;
   title: string;
   description: string;
   company: string;
   skill: string;
   href: string | null;
+  /** Action link label; defaults to "View case study". */
+  cta?: string;
   /** "soon" cards get a COMING SOON ribbon and are muted and inert. */
   status: "live" | "soon";
   image: { src: string; alt: string } | null;
@@ -164,6 +166,26 @@ export const WORK = {
       href: "/work/port-dark-mode",
       status: "live",
       image: { src: "/work/port-dark-mode.webp", alt: "Port dark mode screens: welcome, Port QR, profile and create a new Port, with a Dark mode toggle" },
+    },
+  ] as WorkItem[],
+};
+
+/** Beyond the Brief: personal projects, shown with the same card as Selected Work. */
+export const BEYOND = {
+  id: "beyond",
+  title: "Beyond the Brief : Things I made out of curiosity",
+  items: [
+    {
+      id: "game",
+      tag: "Interactive & 3D Craft",
+      title: "The Hall of Two Truths: An Afterlife Walk",
+      description: "A first-person browser game inspired by the Egyptian weighing of the heart, crafted through visual references, synced audio cues, and AI-assisted building.",
+      company: "Personal Project",
+      skill: "Gaming UX",
+      href: "https://weighingoftheheart.vercel.app/",
+      cta: "Play now",
+      status: "live",
+      image: { src: "/work/hall-of-two-truths.webp", alt: "A golden Anubis scale in an Egyptian temple hall, a heart on one pan and a feather on the other" },
     },
   ] as WorkItem[],
 };

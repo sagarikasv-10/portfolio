@@ -23,7 +23,7 @@ function MoonMotif() {
 }
 
 /** Centred section header: moon motif flanked by hairlines, then the heading (and optional subtitle). */
-export function MoonHeader({ id, title, subtitle }: { id: string; title: string; subtitle?: string }) {
+export function MoonHeader({ id, title, subtitle, compact = false }: { id: string; title: string; subtitle?: string; compact?: boolean }) {
   return (
     <div className="mb-12 flex flex-col items-center text-center">
       <div className="mb-5 flex w-full max-w-md items-center gap-4" aria-hidden>
@@ -31,7 +31,7 @@ export function MoonHeader({ id, title, subtitle }: { id: string; title: string;
         <MoonMotif />
         <span className="h-px flex-1 bg-[#B48A3E]/45" />
       </div>
-      <h2 id={id} className="display text-[clamp(2rem,1.4rem+2vw,3rem)] font-medium leading-tight tracking-[-0.01em] text-[#1A1A1A]">
+      <h2 id={id} className={`display font-medium leading-tight tracking-[-0.01em] text-[#1A1A1A] ${compact ? "max-w-3xl text-balance text-[clamp(1.6rem,1.2rem+1.5vw,2.4rem)]" : "text-[clamp(2rem,1.4rem+2vw,3rem)]"}`}>
         {title}
       </h2>
       {subtitle && (

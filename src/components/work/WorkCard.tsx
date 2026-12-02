@@ -109,7 +109,7 @@ export function WorkCard({ item }: { item: WorkItem }) {
           <p className="mb-5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#1A1A1A]/50">Case study coming soon</p>
         ) : (
           <CardLink ref={linkRef} href={item.href}>
-            View case study <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-0.5">&rarr;</span>
+            {item.cta ?? "View case study"} <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-0.5">&rarr;</span>
           </CardLink>
         )}
         <div className="mt-auto flex items-center justify-between gap-3 border-t border-[#1A1A1A]/[0.12] pt-4">
