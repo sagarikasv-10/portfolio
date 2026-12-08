@@ -47,7 +47,7 @@ export const HERO = {
   headline: "Welcome to my safe space.",
   name: "Hey, I'm Sagarika SV.",
   intro:
-    "I'm Sagarika SV, a product designer with 4+ years of experience across product, growth and design systems. I'm endlessly curious about people, drawn to the details, and love turning complex problems into thoughtful experiences.",
+    "I'm Sagarika SV, a product designer with 3+ years of experience across product, growth and design systems. I'm endlessly curious about people, drawn to the details, and love turning complex problems into thoughtful experiences.",
   supporting:
     "Somewhere between thoughtful problem-solving, visual storytelling and a little curiosity, I find my kind of magic.",
   cta: {

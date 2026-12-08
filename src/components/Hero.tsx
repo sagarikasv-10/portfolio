@@ -23,10 +23,10 @@ export function FirstFold() {
           <div className="lg:col-span-5">
             <div className="mb-4"><AvailabilityPill /></div>
             <p className="intro-copy text-[1.0625rem] leading-[1.72] text-ink/90 lg:text-[1.1rem] lg:leading-[1.7]">
-              {HERO.intro.split("4+ years").map((part, i, arr) => (
+              {HERO.intro.split("3+ years").map((part, i, arr) => (
                 <span key={i}>
                   {part}
-                  {i < arr.length - 1 && <strong className="font-semibold text-ink">4+ years</strong>}
+                  {i < arr.length - 1 && <strong className="font-semibold text-ink">3+ years</strong>}
                 </span>
               ))}
             </p>
